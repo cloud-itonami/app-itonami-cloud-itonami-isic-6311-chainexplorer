@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-631-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic6311Chaine",
+  "ontologySha256": "2519c6c7e7d74e34a4f2c6d19f44e43cd29f11301fb80b7a414e58bf990c56f7",
+  "ontologyMetadataSha256": "37c83c277ef39e9c10c13836d1f010d39823e61ca9802c50e1f59428532f6a45",
+  "sdkTreeSha256": "45a10a655f60dc8911267fb1c4f9ef52a585752d91d557e6baa9ca748e475364",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "d493f0cc64ed3fe8dc206fb8f87ae78876dc4d1fada46f40e6b24f75eec66148"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "8f9fc6b7045455d991694d0071a5970d91c7f98fcc73343a9fa1bb65736d6ecf"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "a1cdc818b12891a32697ade24cbe610f74caa80cacf4be318bc7876eb817a125"
+    },
+    {
+      "path": "sdk/ontology/actions/advanceExplorerPhase.ts",
+      "sha256": "1c2c45ce42224301087d45b48fa00c333197853e0951c16aacf646cfeda98fcb"
+    },
+    {
+      "path": "sdk/ontology/actions/approveAddressLabel.ts",
+      "sha256": "2c30c0f16cd42be3156484dc675732d77ac9f662b624f4273192ffb3729e56d6"
+    },
+    {
+      "path": "sdk/ontology/actions/observeChainBlock.ts",
+      "sha256": "5738652974fb1845df59f41dcda580425368c40f0005b7022380d01d6a82215a"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeAddressLabel.ts",
+      "sha256": "6b12f51dea561f133b8a80f2615a9c7be1ea295606a70229faff6e30cc4a3a4a"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "0d7cd7e23bc627253739062bbb6880f0730d72c0667e4cd5d0c49e9317e0164d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "afd4615f8f4db6810b6d12f0f5835aa0c305aa921e441a0f7bf08cbfaa987891"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8204f74d01d68753e76f438ccb75534bd4ed6d8d20d9f40cca62cc8335c44312"
+    },
+    {
+      "path": "sdk/ontology/objects/AddressLabel.ts",
+      "sha256": "cd3c6b7076febcafdb653e245b30dd84a3406b55a709d2dc74c88a0f180c90c5"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "8040a70a97cdcf7f02fb5671f79b433de6e7630fbb194e3177309e0e72c88e23"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainBlock.ts",
+      "sha256": "4895ef1d620836aed3ed8b4771259b0ffaded0714ce1ff1a1882609e29198a95"
+    },
+    {
+      "path": "sdk/ontology/objects/ChainTransaction.ts",
+      "sha256": "3be02cfd3e63e26c667ec75ddb77f54745f5a806e9c5bddcb58034c8be3a4ee2"
+    },
+    {
+      "path": "sdk/ontology/objects/ExplorerPhase.ts",
+      "sha256": "a85cb8f779b91b4319ec86fe9f54894f44be23da8b6fd5b36480e645abec1977"
+    },
+    {
+      "path": "sdk/ontology/objects/ExplorerPolicy.ts",
+      "sha256": "ebfe8fadfe8573755e7d665c8a30c4c532f13792d98672e3ef40e038e38aedb0"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
