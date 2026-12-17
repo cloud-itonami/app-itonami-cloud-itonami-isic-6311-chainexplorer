@@ -1,0 +1,60 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-cloud-itonami-isic-6311-chainexplorer
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.isic6311chainexplorer.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-6311-chainexplorer")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 8)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "CODE_OF_CONDUCT.md")
+    (:md/role :doc)
+    (:md/bytes 758)
+    (:md/sha256 "0b8ba41645190daca0a3e6b56b66946938b7f7f2ba39b3ef6586f77f15923b86"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "CONTRIBUTING.md")
+    (:md/role :doc)
+    (:md/bytes 1104)
+    (:md/sha256 "c09c8512431088641fbe086069c31f0a6e2e088e92f3f245f840d53da8faf4c8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "GOVERNANCE.md")
+    (:md/role :doc)
+    (:md/bytes 1800)
+    (:md/sha256 "3d1deedebfbdb3943c088230c8b497bf2ea1df6f16424e852fd6fd03f0fd7d17"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 9956)
+    (:md/sha256 "ce212ed0952d7366688cc4bfdbbead6845547f7c68774e44448a7b0bbdf9529c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "SECURITY.md")
+    (:md/role :doc)
+    (:md/bytes 1544)
+    (:md/sha256 "e269c631046e324f73d4e86922012ab6db90e9be08847eb4ae473c7b813f3b9a"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "app/README.md")
+    (:md/role :readme)
+    (:md/bytes 3308)
+    (:md/sha256 "a168d77c8d9299e51bfab76e92f1d51f689094b6a569ff3a36cc877f13cce4e4"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "docs/adr/0001-architecture.md")
+    (:md/role :adr)
+    (:md/bytes 7285)
+    (:md/sha256 "08cf2a75929830b9f752a7d4c74587306255093a8210aa110a5c752dfdf0d257"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "docs/adr/0002-public-page.md")
+    (:md/role :adr)
+    (:md/bytes 5361)
+    (:md/sha256 "8f43687b5a64632d3545f0ea95ffb92ed94a79ddc62686fa10ea67c30101e67b"))
+
+)

@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChainTransaction } from './ChainTransaction.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isic6311ConceptNode } from './Isic6311ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ChainBlock {
+export namespace Isic6311CrosswalkEdge {
   export type PropertyKeys =
-    | 'blockHash'
-    | 'blockHeight'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'finalized'
-    | 'gasUsed'
     | 'governanceStatus'
-    | 'parentHash'
-    | 'timestamp'
-    | 'transactionCount'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: AuditLedgerEntry.ObjectSet;
-    readonly transactions: ChainTransaction.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic6311ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BlockHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly blockHash: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BlockHeight'
+     *   display name: 'ConceptNodeId'
      */
-    readonly blockHeight: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -71,39 +76,39 @@ export namespace ChainBlock {
     /**
      *   property status: active
      *
-     *   display name: 'Finalized'
-     */
-    readonly finalized: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'GasUsed'
-     */
-    readonly gasUsed: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ParentHash'
+     *   display name: 'MappingRelation'
      */
-    readonly parentHash: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Timestamp'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly timestamp: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TransactionCount'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly transactionCount: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace ChainBlock {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ChainBlock, ChainBlock.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6311CrosswalkEdge, Isic6311CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChainBlock.Props = keyof ChainBlock.Props,
-  > = $Osdk.Instance<ChainBlock, OPTIONS, K>;
+    K extends keyof Isic6311CrosswalkEdge.Props = keyof Isic6311CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic6311CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ChainBlock.Props = keyof ChainBlock.Props,
+    K extends keyof Isic6311CrosswalkEdge.Props = keyof Isic6311CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ChainBlock extends $ObjectTypeDefinition {
+export interface Isic6311CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ChainBlock';
-  primaryKeyApiName: 'blockHash';
+  apiName: 'Isic6311CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ChainBlock.ObjectSet;
-    props: ChainBlock.Props;
-    linksType: ChainBlock.Links;
-    strictProps: ChainBlock.StrictProps;
-    requiredProps: 'blockHash';
-    apiName: 'ChainBlock';
-    description: 'An observed block on the blockchain with finality metadata and transaction count.';
-    displayName: 'Chain Block';
+    objectSet: Isic6311CrosswalkEdge.ObjectSet;
+    props: Isic6311CrosswalkEdge.Props;
+    linksType: Isic6311CrosswalkEdge.Links;
+    strictProps: Isic6311CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic6311CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-6311 concepts to external registries.';
+    displayName: 'ISIC-6311 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +160,42 @@ export interface ChainBlock extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
-      transactions: $ObjectMetadata.Link<ChainTransaction, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic6311ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'blockHash';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'BlockHash'
+       *   display name: 'CanonicalTargetId'
        */
-      blockHash: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BlockHeight'
+       *   display name: 'ConceptNodeId'
        */
-      blockHeight: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +211,39 @@ export interface ChainBlock extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Finalized'
-       */
-      finalized: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'GasUsed'
-       */
-      gasUsed: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ParentHash'
+       *   display name: 'MappingRelation'
        */
-      parentHash: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Timestamp'
+       *   display name: 'OntologyVerificationState'
        */
-      timestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TransactionCount'
+       *   display name: 'RepositoryAnchorId'
        */
-      transactionCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface ChainBlock extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ChainBlock';
+    rid: 'ri.Isic6311CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'blockHash';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ChainBlock = {
+export const Isic6311CrosswalkEdge = {
   type: 'object',
-  apiName: 'ChainBlock',
+  apiName: 'Isic6311CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'blockHash',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ChainBlock',
+    rid: 'ri.Isic6311CrosswalkEdge',
   },
-} satisfies ChainBlock & { internalDoNotUseMetadata: { rid: string } } as ChainBlock;
+} satisfies Isic6311CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic6311CrosswalkEdge;
