@@ -8,20 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace proposeAddressLabel {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    addressHash: {
-      displayName: 'AddressHash';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    confidence: {
-      displayName: 'Confidence';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,38 +59,32 @@ export namespace proposeAddressLabel {
       nullable: false;
       type: 'string';
     };
-    governorApproved: {
-      displayName: 'GovernorApproved';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    labelCategory: {
-      displayName: 'LabelCategory';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'integer';
     };
-    labelId: {
-      displayName: 'LabelId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    proposedAt: {
-      displayName: 'ProposedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    reviewedAt: {
-      displayName: 'ReviewedAt';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    transactionHash: {
-      displayName: 'TransactionHash';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -98,12 +104,16 @@ export namespace proposeAddressLabel {
   };
 
   /**
-   * Submit an LLM-generated label proposal for governor review; identity fields are refused.
+   * Deterministically register a ISIC-6311 concept node from the official codebook.
    */
   export interface Params {
-    readonly addressHash: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly confidence: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,17 +123,15 @@ export namespace proposeAddressLabel {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorApproved?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly labelCategory: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly labelId: ActionParam.PrimitiveType<'string'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly proposedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly reviewedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
-    readonly transactionHash?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace proposeAddressLabel {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit an LLM-generated label proposal for governor review; identity fields are refused.
+     * Deterministically register a ISIC-6311 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: proposeAddressLabel.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<proposeAddressLabel.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Submit an LLM-generated label proposal for governor review; identity fields are refused.
+ * Deterministically register a ISIC-6311 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} addressHash
- * @param {ActionParam.PrimitiveType<"double">} confidence
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [governorApproved]
- * @param {ActionParam.PrimitiveType<"string">} labelCategory
- * @param {ActionParam.PrimitiveType<"string">} labelId
- * @param {ActionParam.PrimitiveType<"timestamp">} [proposedAt]
- * @param {ActionParam.PrimitiveType<"timestamp">} [reviewedAt]
- * @param {ActionParam.PrimitiveType<"string">} [transactionHash]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface proposeAddressLabel extends ActionDefinition<proposeAddressLabel.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'proposeAddressLabel';
-    description: 'Submit an LLM-generated label proposal for governor review; identity fields are refused.';
-    displayName: 'Propose Address Label';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISIC-6311 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      AddressLabel: {
+      Isic6311ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: proposeAddressLabel.ParamsDefinition;
-    rid: 'ri.action.propose-address-label';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'propose-address-label';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: proposeAddressLabel.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'proposeAddressLabel';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'propose-address-label';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const proposeAddressLabel: proposeAddressLabel = {
-  apiName: 'proposeAddressLabel',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'propose-address-label',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

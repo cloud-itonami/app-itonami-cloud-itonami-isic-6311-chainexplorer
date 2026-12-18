@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AddressLabel } from './AddressLabel.js';
+import type { Isic6311SchemeEntry } from './Isic6311SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ExplorerPolicy {
+export namespace Isic6311Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementLevel'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isHard'
-    | 'labelId'
-    | 'lastEvaluatedAt'
-    | 'policyId'
-    | 'ruleDescription'
-    | 'ruleName'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly governedLabel: $SingleLinkAccessor<AddressLabel>;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6311SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,12 +58,6 @@ export namespace ExplorerPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementLevel'
-     */
-    readonly enforcementLevel: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -69,39 +70,39 @@ export namespace ExplorerPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsHard'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isHard: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LabelId'
+     *   display name: 'ReceiptId'
      */
-    readonly labelId: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'LastEvaluatedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lastEvaluatedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'RootCid'
      */
-    readonly policyId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleDescription'
+     *   display name: 'SchemeEntryId'
      */
-    readonly ruleDescription: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleName'
+     *   display name: 'StorageBackend'
      */
-    readonly ruleName: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace ExplorerPolicy {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ExplorerPolicy, ExplorerPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6311Receipt, Isic6311Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExplorerPolicy.Props = keyof ExplorerPolicy.Props,
-  > = $Osdk.Instance<ExplorerPolicy, OPTIONS, K>;
+    K extends keyof Isic6311Receipt.Props = keyof Isic6311Receipt.Props,
+  > = $Osdk.Instance<Isic6311Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ExplorerPolicy.Props = keyof ExplorerPolicy.Props,
+    K extends keyof Isic6311Receipt.Props = keyof Isic6311Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ExplorerPolicy extends $ObjectTypeDefinition {
+export interface Isic6311Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ExplorerPolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Isic6311Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ExplorerPolicy.ObjectSet;
-    props: ExplorerPolicy.Props;
-    linksType: ExplorerPolicy.Links;
-    strictProps: ExplorerPolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'ExplorerPolicy';
-    description: 'A governance policy rule enforced by ExplorerGovernor, covering hard invariants and soft review gates.';
-    displayName: 'Explorer Policy';
+    objectSet: Isic6311Receipt.ObjectSet;
+    props: Isic6311Receipt.Props;
+    linksType: Isic6311Receipt.Links;
+    strictProps: Isic6311Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic6311Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-6311.';
+    displayName: 'ISIC-6311 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,24 @@ export interface ExplorerPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governedLabel: $ObjectMetadata.Link<AddressLabel, false>;
+      schemeEntry: $ObjectMetadata.Link<Isic6311SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,12 +193,6 @@ export interface ExplorerPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementLevel'
-       */
-      enforcementLevel: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -198,39 +205,39 @@ export interface ExplorerPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsHard'
+       *   display name: 'OntologyVerificationState'
        */
-      isHard: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LabelId'
+       *   display name: 'ReceiptId'
        */
-      labelId: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastEvaluatedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      lastEvaluatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'RootCid'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleDescription'
+       *   display name: 'SchemeEntryId'
        */
-      ruleDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleName'
+       *   display name: 'StorageBackend'
        */
-      ruleName: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface ExplorerPolicy extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ExplorerPolicy';
+    rid: 'ri.Isic6311Receipt';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ExplorerPolicy = {
+export const Isic6311Receipt = {
   type: 'object',
-  apiName: 'ExplorerPolicy',
+  apiName: 'Isic6311Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ExplorerPolicy',
+    rid: 'ri.Isic6311Receipt',
   },
-} satisfies ExplorerPolicy & { internalDoNotUseMetadata: { rid: string } } as ExplorerPolicy;
+} satisfies Isic6311Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic6311Receipt;

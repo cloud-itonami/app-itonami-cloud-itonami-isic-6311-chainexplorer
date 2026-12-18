@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ChainTransaction } from './ChainTransaction.js';
-import type { ExplorerPolicy } from './ExplorerPolicy.js';
+import type { Isic6311SchemeEntry } from './Isic6311SchemeEntry.js';
+import type { Isic6311CrosswalkEdge } from './Isic6311CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace AddressLabel {
+export namespace Isic6311ConceptNode {
   export type PropertyKeys =
-    | 'addressHash'
-    | 'confidence'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'governorApproved'
-    | 'labelCategory'
-    | 'labelId'
-    | 'proposedAt'
-    | 'reviewedAt'
-    | 'transactionHash'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly labeledTransaction: $SingleLinkAccessor<ChainTransaction>;
-    readonly policies: ExplorerPolicy.ObjectSet;
+    readonly crosswalkEdges: Isic6311CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic6311SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AddressHash'
+     *   display name: 'CanonicalLabel'
      */
-    readonly addressHash: $PropType['string'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Confidence'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly confidence: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ClassificationCode'
+     */
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,39 +91,33 @@ export namespace AddressLabel {
     /**
      *   property status: active
      *
-     *   display name: 'GovernorApproved'
+     *   display name: 'HierarchyDepth'
      */
-    readonly governorApproved: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LabelCategory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly labelCategory: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LabelId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly labelId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly proposedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReviewedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly reviewedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TransactionHash'
-     */
-    readonly transactionHash: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -126,35 +133,35 @@ export namespace AddressLabel {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<AddressLabel, AddressLabel.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic6311ConceptNode, Isic6311ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AddressLabel.Props = keyof AddressLabel.Props,
-  > = $Osdk.Instance<AddressLabel, OPTIONS, K>;
+    K extends keyof Isic6311ConceptNode.Props = keyof Isic6311ConceptNode.Props,
+  > = $Osdk.Instance<Isic6311ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof AddressLabel.Props = keyof AddressLabel.Props,
+    K extends keyof Isic6311ConceptNode.Props = keyof Isic6311ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface AddressLabel extends $ObjectTypeDefinition {
+export interface Isic6311ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'AddressLabel';
-  primaryKeyApiName: 'labelId';
+  apiName: 'Isic6311ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: AddressLabel.ObjectSet;
-    props: AddressLabel.Props;
-    linksType: AddressLabel.Links;
-    strictProps: AddressLabel.StrictProps;
-    requiredProps: 'labelId';
-    apiName: 'AddressLabel';
-    description: 'A non-identity attribution label for an address, proposed by the ExplorerAdvisor-LLM and gated by ExplorerGovernor.';
-    displayName: 'Address Label';
+    objectSet: Isic6311ConceptNode.ObjectSet;
+    props: Isic6311ConceptNode.Props;
+    linksType: Isic6311ConceptNode.Links;
+    strictProps: Isic6311ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isic6311ConceptNode';
+    description: 'Deterministic classification node implementing oac.SangyoKeizaiBunrui.';
+    displayName: 'ISIC-6311 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +169,43 @@ export interface AddressLabel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      labeledTransaction: $ObjectMetadata.Link<ChainTransaction, false>;
-      policies: $ObjectMetadata.Link<ExplorerPolicy, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isic6311CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic6311SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'labelId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AddressHash'
+       *   display name: 'CanonicalLabel'
        */
-      addressHash: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Confidence'
+       *   display name: 'CanonicalTargetId'
        */
-      confidence: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ClassificationCode'
+       */
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +233,33 @@ export interface AddressLabel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernorApproved'
+       *   display name: 'HierarchyDepth'
        */
-      governorApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LabelCategory'
+       *   display name: 'OntologyVerificationState'
        */
-      labelCategory: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LabelId'
+       *   display name: 'ParentConceptCode'
        */
-      labelId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      proposedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReviewedAt'
+       *   display name: 'SchemeEntryId'
        */
-      reviewedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TransactionHash'
-       */
-      transactionHash: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +273,21 @@ export interface AddressLabel extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.AddressLabel';
+    rid: 'ri.Isic6311ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'labelId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const AddressLabel = {
+export const Isic6311ConceptNode = {
   type: 'object',
-  apiName: 'AddressLabel',
+  apiName: 'Isic6311ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'labelId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.AddressLabel',
+    rid: 'ri.Isic6311ConceptNode',
   },
-} satisfies AddressLabel & { internalDoNotUseMetadata: { rid: string } } as AddressLabel;
+} satisfies Isic6311ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isic6311ConceptNode;

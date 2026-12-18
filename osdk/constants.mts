@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-6311-chainexplorer" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-631-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.chainexplorerobservation" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic6311chainexplorer" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic6311Chaine" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Read-Only Chain Explorer Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for a read-only blockchain observation layer that enforces finality-honest, non-attributing chain exploration under ExplorerGovernor supervision." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/chain-explorer-observation-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-6311 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-6311: cloud-itonami-isic-6311-chainexplorer" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic6311ChainexplorerToRepositoryAnchor",
+    "fromObject": "Isic6311SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic6311ChainexplorerToCanonicalParent",
+    "fromObject": "Isic6311SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 8 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-6311-chainexplorer-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "ChainBlock": "blockHash",
-  "ChainTransaction": "transactionHash",
-  "AddressLabel": "labelId",
-  "ExplorerPolicy": "policyId",
-  "ExplorerPhase": "phaseId",
-  "AuditLedgerEntry": "entryId"
+  "Isic6311SchemeEntry": "schemeEntryId",
+  "Isic6311ConceptNode": "conceptNodeId",
+  "Isic6311CrosswalkEdge": "crosswalkEdgeId",
+  "Isic6311Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "observe-chain-block": {
-    "objectType": "ChainBlock",
-    "primaryKey": "blockHash"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic6311SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "propose-address-label": {
-    "objectType": "AddressLabel",
-    "primaryKey": "labelId"
+  "register-concept-node": {
+    "objectType": "Isic6311ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-address-label": {
-    "objectType": "AddressLabel",
-    "primaryKey": "labelId"
-  },
-  "record-audit-entry": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "advance-explorer-phase": {
-    "objectType": "ExplorerPhase",
-    "primaryKey": "phaseId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic6311CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
